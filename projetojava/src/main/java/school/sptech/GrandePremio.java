@@ -46,7 +46,9 @@ import java.util.List;
             return Collections.unmodifiableList(resultadoCorrida);
         }
 
+
         public void definirGrid(List<Piloto> grid) {
+
             if (grid == null || grid.isEmpty()) {
                 throw new IllegalArgumentException(
                         "O grid de largada não pode estar vazio."
@@ -59,14 +61,17 @@ import java.util.List;
                 );
             }
 
-            if (grid.contains(null)) {
-                throw new IllegalArgumentException(
-                        "O grid não pode conter pilotos nulos."
-                );
+            // Verifica se existe algum piloto nulo
+            for (Piloto piloto : grid) {
+                if (piloto == null) {
+                    throw new IllegalArgumentException(
+                            "O grid não pode conter pilotos nulos."
+                    );
+                }
             }
 
-            if (grid.size() !=
-                    new java.util.HashSet<>(grid).size()) {
+            // Verifica pilotos repetidos
+            if (grid.size() != new java.util.HashSet<>(grid).size()) {
                 throw new IllegalArgumentException(
                         "O grid não pode conter pilotos repetidos."
                 );
@@ -76,12 +81,9 @@ import java.util.List;
             resultadoCorrida.clear();
         }
 
+
+
         public void registrarResultado(List<Piloto> resultado) {
-            if (pontosDistribuidos) {
-                throw new IllegalStateException(
-                        "Os pontos já foram distribuídos nesta corrida."
-                );
-            }
 
             if (resultado == null || resultado.isEmpty()) {
                 throw new IllegalArgumentException(
@@ -89,27 +91,46 @@ import java.util.List;
                 );
             }
 
-            if (resultado.contains(null)) {
-                throw new IllegalArgumentException(
-                        "O resultado não pode conter pilotos nulos."
+            if (gridLargada.isEmpty()) {
+                throw new IllegalStateException(
+                        "Defina o grid de largada antes de registrar o resultado."
                 );
             }
 
+            if (pontosDistribuidos) {
+                throw new IllegalStateException(
+                        "Os pontos desta corrida já foram distribuídos."
+                );
+            }
+
+            // Verifica pilotos nulos
+            for (Piloto piloto : resultado) {
+                if (piloto == null) {
+                    throw new IllegalArgumentException(
+                            "O resultado não pode conter pilotos nulos."
+                    );
+                }
+            }
+
+            // Verifica pilotos repetidos
             if (resultado.size() !=
                     new java.util.HashSet<>(resultado).size()) {
+
                 throw new IllegalArgumentException(
-                        "Um piloto não pode aparecer duas vezes."
+                        "O resultado não pode conter pilotos repetidos."
                 );
             }
 
+            // Verifica se todos os pilotos estavam no grid
             if (!gridLargada.containsAll(resultado)) {
                 throw new IllegalArgumentException(
-                        "Todos os pilotos devem estar no grid."
+                        "O resultado contém pilotos que não estavam no grid."
                 );
             }
 
             resultadoCorrida = new ArrayList<>(resultado);
         }
+
 
         public void distribuirPontos() {
             if (pontosDistribuidos) {

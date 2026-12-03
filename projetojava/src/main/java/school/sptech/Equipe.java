@@ -51,6 +51,23 @@ import school.sptech.exceptions.PilotoJaVinculadoException;
             pilotos.add(piloto);
             piloto.definirEquipe(this);}
 
+        // Utilizado para reconstruir os relacionamentos vindos do banco
+        public void carregarPiloto(Piloto piloto) {
+
+            if (piloto == null) {
+                throw new IllegalArgumentException(
+                        "O piloto não pode ser nulo."
+                );
+            }
+
+            if (pilotos.contains(piloto)) {
+                return;
+            }
+
+            pilotos.add(piloto);
+            piloto.definirEquipe(this);
+        }
+
         public int calcularPontosEquipe() {
             int total = 0;
             for (Piloto piloto : pilotos) {
